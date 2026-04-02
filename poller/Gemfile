@@ -1,0 +1,7 @@
+# Copyright 2026 Cromulence
+
+source "https://rubygems.org"
+
+gem "pry"
+gem 'mechanize'
+gem 'equivalent-xml'

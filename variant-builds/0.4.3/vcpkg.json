@@ -1,0 +1,19 @@
+{
+  "name": "lamartine",
+  "version": "0.1.0",
+  "description": "Lamartine web application",
+  "dependencies": [
+    "crow",
+    "libsodium",
+    "pegtl",
+    "libxml2"
+  ],
+  "features": {
+    "tests": {
+      "description": "Build with tests",
+      "dependencies": [
+        "catch2"
+      ]
+    }
+  }
+}

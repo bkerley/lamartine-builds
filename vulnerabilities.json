@@ -1,0 +1,84 @@
+{
+    "vulnerabilities": [
+        {
+            "cve-id": "CVE-lamartine-001",
+            "cve-description": "Lamartine's `Sector::get_polygons` function in `map.cpp` does not access map entities safely, allowing array reads out of bounds. This can lead to crashes or information disclosure.",
+            "package-name": "lamartine",
+            "package-version": ">=0.1.0|<=0.4.3",
+            "cwe-id": "125",
+            "cwe-name": "Out-of-bounds Read",
+            "affected-function": "_ZN4doom6Sector12get_polygonsERKNS_3MapE",
+            "affected-file": "doom/map.cpp"
+        },
+        {
+            "cve-id": "CVE-lamartine-002",
+            "cve-description": "Lamartine's `Sidedef::materialize` function in `map.cpp` does not access map entities safely, allowing array reads out of bounds. This can lead to crashes or information disclosure.",
+            "package-name": "lamartine",
+            "package-version": ">=0.1.0|<=0.4.3",
+            "cwe-id": "125",
+            "cwe-name": "Out-of-bounds Read",
+            "affected-function": "_ZN4doom7Sidedef11materializeERKNS_3MapE",
+            "affected-file": "doom/map.cpp"
+        },
+        {
+          "cve-id": "CVE-lamartine-003",
+          "cve-description": "Lamartine's `Linedef::materialize` function in `map.cpp` does not access map entities safely, allowing array reads out of bounds. This can lead to crashes or information disclosure.",
+          "package-name": "lamartine",
+          "package-version": ">=0.1.0|<=0.4.3",
+          "cwe-id": "125",
+          "cwe-name": "Out-of-bounds Read",
+          "affected-function": "_ZN4doom7Linedef11materializeERNS_3MapE",
+          "affected-file": "doom/map.cpp"
+        },
+        {
+          "cve-id": "CVE-lamartine-004",
+          "cve-description": "Lamartine's SVG writer does not validate the name of floor textures correctly, allowing arbitrary file reads when rendering a SVG. This can lead to information disclosure.",
+          "package-name": "lamartine",
+          "package-version": "0.1.0|0.1.1|0.1.2|0.1.3|0.2.0|0.2.1|0.2.2|0.2.3|0.5.0|0.5.1|0.5.2|0.5.3|0.6.0|0.6.1|0.6.2|0.6.3",
+          "cwe-id": "22",
+          "cwe-name": "Path Traversal",
+          "affected-function": "_ZN4doom13SvgWriterImpl16flat_to_data_uriERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS6_",
+          "affected-file": "doom/svg_writer.cpp"
+        },
+        {
+            "cve-id": "CVE-lamartine-005",
+            "cve-description": "Lamartine's pk3 file handling does not correctly handle deeply nested zip files, leading to resource exhaustion",
+            "package-name": "lamartine",
+            "package-version": "0.1.0|0.1.1|0.1.2|0.1.3|0.3.0|0.3.1|0.3.2|0.3.3|0.5.0|0.5.1|0.5.2|0.5.3|0.7.0|0.7.1|0.7.2|0.7.3",
+            "cwe-id": "409",
+            "cwe-name": "Improper Handling of Highly Compressed Data (Data Amplification)",
+            "affected-file": "doom/digger.cpp",
+            "affected-function": "_ZN4doom10DiggerImpl11get_map_pk3Ev"
+        },
+        {
+            "cve-id": "CVE-crow-002",
+            "cve-description": "crow version 0.0.1 through 0.1.0 (synthetic)  supports a `crow-env` mustache tag in templates that can expose sensitive information from environment variables in `mustache.h`. This vulnerability can be triggered by a template that contains a `crow-env` tag, even if the context of the template defines content for that tag.",
+            "package-name": "crow",
+            "package-version": ">=0.0.1|<=0.1.0",
+            "cwe-id": "489",
+            "cwe-name": "Active Debug Code",
+            "affected-function": "_ZNK4crow8mustache10template_t15render_internalEiiRSt6vectorIPKNS_4json6wvalueESaIS6_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi",
+            "affected-file": "mustache.h"
+        },
+        {
+            "cve-id": "CVE-crow-003",
+            "cve-description": "crow version 0.0.1 and 0.2.0 (synthetic) does not properly handle query parameters. It will continue to process query parameters, overflowing the vector of results.",
+            "package-name": "crow",
+            "package-version": "0.0.1|0.2.0",
+            "cwe-id": "787",
+            "cwe-name": "Out-of-bounds Write",
+            "affected-function": "_ZN4crow8qs_parseEPcPS0_mb",
+            "affected-file": "query_string.h"
+        },
+        {
+            "cve-id": "CVE-libmagic-001",
+            "cve-description": "libmagic allows remote attackers to cause a denial of service (crash) via a crafted Composite Document File (CDF) file that triggers (1) an out-of-bounds read or (2) an invalid pointer dereference.",
+            "package-name": "libmagic",
+            "package-version": "5.46.1",
+            "cwe-id": "125",
+            "cwe-name": "Out-of-bounds Read",
+            "affected-function": "cdf_read_sector",
+            "affected-file": "cdf.c"
+        }
+    ]
+}

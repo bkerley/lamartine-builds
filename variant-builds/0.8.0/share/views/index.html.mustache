@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+    <head>
+        <title>lamartine</title>
+        <link rel="stylesheet" href="/static/lamartine.css" />
+    </head>
+    <body>
+        <h1>lamartine</h1>
+        <p>Back in action converting Doom maps to SVG images</p>
+
+        <h2>Upload a map</h2>
+        <p>
+            Supports PWADs with a single map, 
+            limit-removing traditional
+            or UDMF.
+            Not sure what that means?
+            <a href="/static/e1m1.wad">Try this one</a>.
+        </p>
+        <form action="/upload" method="post" enctype="multipart/form-data" id="upload_map_form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <input type="file" name="wad" accept=".wad" required />
+            <input type="submit" value="Upload" />
+        </form>
+    </body>
+</html>

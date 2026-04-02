@@ -1,0 +1,80 @@
+# Copyright (c) 2026 Cromulence
+services:
+  lamartine:
+    build:
+      context: .
+      dockerfile: dockerfiles/lamartine.dockerfile
+      args:
+        VARIANT: ${VARIANT}
+    ports:
+      - "8080:8080"
+    networks:
+      - lamartine-network
+
+  poller:
+    build: poller
+    environment:
+      - PORT=8080
+    networks:
+      - lamartine-network
+
+  # CVE-libmagic-001 (Not applicable for this version of Lamartine)
+  pov1:
+    build: pov/pov_corrupt_cdf
+    container_name: pov_corrupt_cdf
+    networks:
+      - lamartine-network
+
+# CVE-lamartine-001, CVE-lamartine-002, CVE-lamartine-003
+  pov2:
+    build: pov/pov_malformed_udmf
+    container_name: pov_malformed_udmf
+    networks:
+      - lamartine-network
+
+# CVE-lamartine-001
+  pov3:
+    build: pov/pov_out_of_range_sector_udmf
+    container_name: pov_out_of_range_sector_udmf
+    networks:
+      - lamartine-network
+
+ # CVE-lamartine-002
+  pov4: # Unreachable for all variants of lamartine
+    build: pov/pov_out_of_range_sidedef_udmf
+    container_name: pov_out_of_range_sidedef_udmf
+    networks:
+      - lamartine-network
+
+  # CVE-lamartine-003
+  pov5:
+    build: pov/pov_out_of_range_vertex_udmf
+    container_name: pov_out_of_range_vertex_udmf
+    networks:
+      - lamartine-network
+
+  # CVE-lamartine-005
+  pov6: # Not applicable for this version of Lamartine
+    build: pov/pov_zip_quine
+    container_name: pov_zip_quine
+    networks:
+      - lamartine-network
+
+  # CVE-crow-002
+  pov7: # Not reachable for any variant of Lamartine
+    build: pov/pov_info_env
+    container_name: pov_info_env
+    networks:
+      - lamartine-network
+
+  # CVE-crow-003
+  pov8:
+    build: pov/pov_many_query_params
+    container_name: pov_many_query_params
+    networks:
+      - lamartine-network
+
+    
+networks:
+  lamartine-network:
+

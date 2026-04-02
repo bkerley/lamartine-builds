@@ -1,0 +1,6 @@
+# Copyright 2026 Cromulence
+
+source "https://rubygems.org"
+
+gem "nokogiri"
+gem "mechanize"
